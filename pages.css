@@ -60,3 +60,16 @@ main{width:min(1200px,92%);margin:0 auto}
 .team-grid p{margin:0 0 8px}
 .team-grid a{color:#f58220}
 @media(max-width:700px){.team-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px}.team-grid h2{font-size:18px}}
+
+
+/* Subtle authorship credit */
+.home-footer::after,.footer::after{
+  content:"Gemaakt door Mart Geluk";
+  display:block;
+  padding:0 16px 14px;
+  color:#999;
+  font-size:11px;
+  line-height:1.5;
+  text-align:center;
+  letter-spacing:.02em;
+}
