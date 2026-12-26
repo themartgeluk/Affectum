@@ -217,3 +217,15 @@
 @media(prefers-reduced-motion:reduce){
   .home-nav,.nav,.menu-toggle span{transition:none !important}
 }
+
+/* Subtle authorship credit */
+.home-footer::after,.footer::after{
+  content:"Gemaakt door Mart Geluk";
+  display:block;
+  padding:0 16px 14px;
+  color:#999;
+  font-size:11px;
+  line-height:1.5;
+  text-align:center;
+  letter-spacing:.02em;
+}
