@@ -153,60 +153,67 @@
 @media(max-width:600px){.whatsapp-float{right:14px;bottom:14px;left:auto;padding:12px;border-radius:50%;width:50px;height:50px;justify-content:center;box-sizing:border-box}.whatsapp-float span{display:none}.whatsapp-float svg{width:26px;height:26px}}
 
 
-/* Smooth mobile navigation animation */
+
+/* Mobile menu: animate its actual height for a reliable slide-down */
 @media(max-width:920px){
-  .home-nav,.nav{
+  .home-header{position:relative}
+  .home-header-inner{position:relative}
+  .home-nav{
+    display:flex !important;
+    position:absolute;
+    top:100%;left:0;right:0;
+    max-height:none !important;
+    height:0;
+    overflow:hidden;
+    opacity:0;
+    visibility:hidden;
+    transform:translateY(-8px);
+    pointer-events:none;
+    transition:height .36s cubic-bezier(.22,.7,.25,1),opacity .22s ease,transform .28s ease,visibility .28s;
+    will-change:height;
+  }
+  .home-nav.open{
+    opacity:1;
+    visibility:visible;
+    transform:translateY(0);
+    pointer-events:auto;
+    overflow-y:auto;
+  }
+  .home-nav .dropdown{
+    display:none !important;
+  }
+  .home-nav .navdrop:focus-within .dropdown,
+  .home-nav .navdrop:hover .dropdown{
+    display:grid !important;
+  }
+  .home-page .menu-toggle span{
+    transition:transform .24s ease,opacity .18s ease;
+    transform-origin:center;
+  }
+  .home-page .menu-toggle[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .home-page .menu-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
+  .home-page .menu-toggle[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+}
+@media(max-width:760px){
+  .nav{
     display:flex !important;
     max-height:0;
     overflow:hidden;
     opacity:0;
     visibility:hidden;
-    transform:translateY(-9px);
+    transform:translateY(-8px);
     pointer-events:none;
-    transition:max-height .38s cubic-bezier(.22,.7,.25,1),opacity .22s ease,transform .28s ease,visibility .28s;
-    will-change:max-height,opacity,transform;
+    transition:max-height .36s ease,opacity .22s ease,transform .28s ease,visibility .28s;
   }
-  .home-nav.open,.nav.open{
-    max-height: min(78vh,720px);
+  .nav.open{
+    max-height:78vh;
     overflow-y:auto;
     opacity:1;
     visibility:visible;
     transform:translateY(0);
     pointer-events:auto;
-    transition:max-height .42s cubic-bezier(.22,.7,.25,1),opacity .24s ease .04s,transform .28s ease;
-  }
-  .home-page .menu-toggle span,.menu-toggle span{
-    transition:transform .24s ease,opacity .18s ease,width .24s ease;
-    transform-origin:center;
-  }
-  .menu-toggle[aria-expanded="true"] span:nth-child(1){
-    transform:translateY(7px) rotate(45deg);
-  }
-  .menu-toggle[aria-expanded="true"] span:nth-child(2){
-    opacity:0;
-    transform:scaleX(.25);
-  }
-  .menu-toggle[aria-expanded="true"] span:nth-child(3){
-    transform:translateY(-7px) rotate(-45deg);
-  }
-  .home-nav .dropdown,.nav .dropdown{
-    display:grid !important;
-    grid-template-rows:0fr;
-    opacity:0;
-    max-height:0;
-    overflow:hidden;
-    padding-top:0 !important;
-    padding-bottom:0 !important;
-    transition:grid-template-rows .25s ease,opacity .2s ease,max-height .25s ease,padding .25s ease;
-  }
-  .home-nav .navdrop:focus-within .dropdown,.nav .navdrop:focus-within .dropdown,
-  .home-nav .navdrop:hover .dropdown,.nav .navdrop:hover .dropdown{
-    grid-template-rows:1fr;
-    opacity:1;
-    max-height:320px;
-    padding-bottom:6px !important;
   }
 }
 @media(prefers-reduced-motion:reduce){
-  .home-nav,.nav,.menu-toggle span,.home-nav .dropdown,.nav .dropdown{transition:none !important}
+  .home-nav,.nav,.menu-toggle span{transition:none !important}
 }
