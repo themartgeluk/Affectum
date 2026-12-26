@@ -254,3 +254,32 @@
 
 /* Affectum typography */
 h1,h2,h3,h4,.home-title,.home-heading{font-family:var(--display)}
+
+
+/* Keep the appointment link consistent with the original plain navigation. */
+.home-nav .home-appointment,
+.home-nav .home-appointment:hover{
+  margin-left:0;
+  padding:0 9px;
+  background:transparent;
+  color:#3a3a3a;
+  border:0;
+  border-radius:0;
+  box-shadow:none;
+  font:inherit;
+  letter-spacing:inherit;
+  text-transform:none;
+}
+.home-nav .home-appointment:hover{color:#f58220}
+@media(max-width:1100px){.home-nav .home-appointment{padding:0 5px;margin-left:0}}
+@media(max-width:920px){
+  .home-nav .home-appointment,
+  .home-nav .home-appointment:hover{
+    margin:0;
+    padding:11px 0;
+    background:transparent;
+    color:#3a3a3a;
+    text-align:left;
+  }
+  .home-nav .home-appointment:hover{color:#f58220}
+}
